@@ -31,6 +31,9 @@ const shots = entry.data.gallery;
 const isPortrait = (shot: (typeof shots)[number]) => shot.height > shot.width;
 const columns = Math.max(1, shots.filter(isPortrait).length);
 const lead = entry.data.youtube;
+const highlights = entry.data.highlights;
+const links = entry.data.links;
+const layout = highlights.length > 0 ? 'case-layout' : entry.data.video && !lead ? 'case-split' : undefined;
 ---
 
 <Base title={`${entry.data.title} · Javier Arévalo`} description={entry.data.summary}>
@@ -65,7 +68,7 @@ const lead = entry.data.youtube;
 		</header>
 
 		<!-- An own clip is a tall phone video: it sits beside the text instead of above it. -->
-		<div class={entry.data.video && !lead ? 'case-split' : undefined}>
+		<div class={layout}>
 		<!--
 			Media slot. A case with a lead video opens on it and places its
 			pictures inside the text, at the text's width. Otherwise: an own clip,
@@ -121,12 +124,37 @@ const lead = entry.data.youtube;
 			) : null
 		}
 
+		{
+			highlights.length > 0 && (
+				<aside class="case-rail" aria-labelledby="rail-title">
+					<h2 class="case-rail__title" id="rail-title">At a glance</h2>
+					<dl class="case-rail__list">
+						{highlights.map((h) => (
+							<div>
+								<dt>{h.value}</dt>
+								<dd>{h.label}</dd>
+							</div>
+						))}
+					</dl>
+					{links.length > 0 && (
+						<p class="case-rail__links">
+							{links.map((link, i) => (
+								<a class={i === 0 ? 'btn btn--accent' : 'btn'} href={link.url} rel="noopener">
+									{link.label}
+								</a>
+							))}
+						</p>
+					)}
+				</aside>
+			)
+		}
+
 		<div class="case-body">
 			<Content />
 			{
-				entry.data.links.length > 0 && (
+				links.length > 0 && highlights.length === 0 && (
 					<p class="case-links">
-						{entry.data.links.map((link) => (
+						{links.map((link) => (
 							<a class="btn" href={link.url} rel="noopener">
 								{link.label}
 							</a>

@@ -13,9 +13,24 @@ youtube:
   title: How SuoKuulo listens
   poster: /work/suokuulo-explainer.jpg
   caption: An animated explainer of how the station listens to the bog and scores it.
+highlights:
+  - value: 3rd
+    label: Arduino challenge, with SuoKuulo
+  - value: 2nd
+    label: AfterQuery challenge, team Elysa's Secret
+  - value: 1,800+
+    label: participants, selected from 4,700 applicants
+  - value: 88%
+    label: bird recordings confirmed in testing
+  - value: 465 ms
+    label: per 3-second audio window, on the board
+  - value: 16 bytes
+    label: hourly LoRa summary; no audio leaves the device
 links:
   - label: Repository
     url: https://github.com/emermelada/suokuulo
+  - label: Watch the demo
+    url: '#demo'
 gallery:
   - src: /work/suokuulo-dashboard.jpg
     alt: An Arduino UNO Q held in front of a laptop. Its LED matrix shows the health score, 16, which matches the SuoKuulo dashboard behind it, listing indicator species and detections per hour.
@@ -77,7 +92,7 @@ left alone on the bog. No audio leaves the device.
 - **Seen on site.** The LED matrix shows the health number, and anyone on the
   same network can open the dashboard on the board.
 
-<figure class="case-figure">
+<figure class="case-figure" id="demo">
   <a class="video-facade" href="https://youtu.be/q85BXkgT-C0" data-youtube="q85BXkgT-C0" aria-label="Play video: SuoKuulo demo">
     <img src="/work/suokuulo-demo-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
     <span class="video-facade__play" aria-hidden="true">Watch the demo</span>

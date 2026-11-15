@@ -51,6 +51,9 @@ builds and publishes to GitHub Pages (Pages source = GitHub Actions).
   at the text's width. Without one: a self-hosted clip (`video`, set beside the
   text), else the `gallery` screenshots, else nothing. Phone captures sit side
   by side; a landscape capture takes a full row.
+  `highlights` (value + label pairs) adds an "At a glance" rail beside the text
+  with the case's links under it; it sticks while reading and drops between the
+  lead media and the text on a phone.
 - The dark band under the hero features one case (`award.case` in `cv.ts`);
   that case is left out of the Projects list. Every win goes in `competitions`.
 

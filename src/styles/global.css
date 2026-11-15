@@ -801,6 +801,79 @@
 		grid-column: 1 / -1;
 	}
 
+	/* Text column on the left, key results in a rail on the right that
+	   stays in view while reading. */
+	.case-layout {
+		display: grid;
+		grid-template-columns: minmax(0, var(--measure)) minmax(15rem, 19rem);
+		justify-content: space-between;
+		column-gap: clamp(2.5rem, 6vw, 5rem);
+		margin-bottom: var(--space-block);
+	}
+
+	.case-layout > * {
+		grid-column: 1;
+	}
+
+	.case-layout > .case-rail {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: start;
+		position: sticky;
+		top: 6rem;
+	}
+
+	.case-rail {
+		padding-top: 1rem;
+		border-top: 1px solid var(--ink);
+	}
+
+	.case-rail__title {
+		font-size: var(--text-small);
+		font-weight: 500;
+		color: var(--muted);
+		margin: 0 0 1rem;
+	}
+
+	.case-rail__list {
+		margin: 0;
+	}
+
+	.case-rail__list div {
+		padding-block: 0.8rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.case-rail__list div:first-child {
+		padding-top: 0;
+	}
+
+	.case-rail__list dt {
+		font-size: 1.6rem;
+		font-weight: 600;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		color: var(--accent);
+	}
+
+	.case-rail__list dd {
+		margin: 0.2rem 0 0;
+		font-size: var(--text-small);
+		color: var(--muted);
+		line-height: 1.4;
+	}
+
+	.case-rail__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin: 1.25rem 0 0;
+	}
+
+	.case-layout .case-body > :first-child {
+		margin-top: 0;
+	}
+
 	/* Lead video and in-text figures share the text column, so pictures and
 	   prose line up on one edge instead of the media running wider. */
 	.case-lead,
@@ -1101,6 +1174,18 @@
 		.case-split .case-clip {
 			position: static;
 			margin-inline: auto;
+		}
+
+		/* Phone: lead media, then the results, then the text. */
+		.case-layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.case-layout > .case-rail {
+			grid-column: 1;
+			grid-row: auto;
+			position: static;
+			margin-bottom: var(--space-block);
 		}
 
 		.entry {

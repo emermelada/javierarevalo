@@ -50,6 +50,12 @@ const work = defineCollection({
 		 */
 		cv: z.boolean().default(true),
 		/**
+		 * Key results shown in a rail beside the text ("At a glance"), with the
+		 * links under them. Fills the space the text column leaves on desktop;
+		 * on a phone it sits between the lead media and the text.
+		 */
+		highlights: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+		/**
 		 * Lead YouTube video. The case opens on its poster and loads the player
 		 * only on click; such a case places its pictures inside the markdown
 		 * (`<figure class="case-figure">`), so `gallery` then only feeds the
