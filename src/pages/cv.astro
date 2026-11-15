@@ -13,7 +13,7 @@
  */
 import { getCollection } from 'astro:content';
 import '../styles/cv.css';
-import { about, award, certs, education, experience, profile, skills, spokenLanguages } from '../data/cv';
+import { about, certs, competitions, education, experience, profile, skills, spokenLanguages } from '../data/cv';
 
 const work = (await getCollection('work', (entry) => entry.data.cv)).sort(
 	(a, b) => a.data.order - b.data.order,
@@ -122,10 +122,14 @@ const work = (await getCollection('work', (entry) => entry.data.cv)).sort(
 				<aside class="cv-side">
 					<section class="cv-section">
 						<h2 class="cv-section__title">Competitions</h2>
-						<div class="cv-skill">
-							<h3 class="cv-skill__title">{award.event}</h3>
-							<p>{award.result}, {award.track}, {award.when}. Make-a-Ring, with {award.partner}.</p>
-						</div>
+						{
+							competitions.map((c) => (
+								<div class="cv-skill">
+									<h3 class="cv-skill__title">{c.event}, {c.when}</h3>
+									<p>{c.line}</p>
+								</div>
+							))
+						}
 					</section>
 
 					<section class="cv-section">

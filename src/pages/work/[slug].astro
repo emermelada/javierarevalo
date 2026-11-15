@@ -26,9 +26,11 @@ export async function getStaticPaths() {
 
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
-// Phone captures sit side by side; any landscape capture needs the full width.
+// Phone captures sit side by side; a landscape capture takes the full row.
 const shots = entry.data.gallery;
-const columns = shots.every((shot) => shot.height > shot.width) ? shots.length : 1;
+const isPortrait = (shot: (typeof shots)[number]) => shot.height > shot.width;
+const columns = Math.max(1, shots.filter(isPortrait).length);
+const videos = entry.data.youtube;
 ---
 
 <Base title={`${entry.data.title} · Javier Arévalo`} description={entry.data.summary}>
@@ -63,26 +65,33 @@ const columns = shots.every((shot) => shot.height > shot.width) ? shots.length :
 		</header>
 
 		<!-- An own clip is a tall phone video: it sits beside the text instead of above it. -->
-		<div class={entry.data.video && !entry.data.youtube ? 'case-split' : undefined}>
+		<div class={entry.data.video && videos.length === 0 ? 'case-split' : undefined}>
 		<!--
-			Media slot. Precedence: embedded video, own clip, real screenshots, then
-			nothing. A project with no photograph yet renders no media block at
+			Media slot. Embedded videos come first, with the screenshots under them;
+			otherwise an own clip, then screenshots alone, then nothing. A project with no photograph yet renders no media block at
 			all, since an empty space is more honest than a drawing standing in
 			for hardware that isn't built.
 		-->
 		{
-			entry.data.youtube ? (
-				<div class="case-media">
-					<iframe
-						class="case-media__video"
-						src={`https://www.youtube-nocookie.com/embed/${entry.data.youtube}`}
-						title={`${entry.data.title} video`}
-						loading="lazy"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-						allowfullscreen
-					/>
+			videos.length > 0 && (
+				<div class="case-videos" style={`--shots:${Math.min(videos.length, 2)}`}>
+					{videos.map((v) => (
+						<div class="case-media">
+							<iframe
+								class="case-media__video"
+								src={`https://www.youtube-nocookie.com/embed/${v.id}`}
+								title={v.title}
+								loading="lazy"
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+								allowfullscreen
+							/>
+						</div>
+					))}
 				</div>
-			) : entry.data.video ? (
+			)
+		}
+		{
+			entry.data.video && videos.length === 0 ? (
 				<figure class="case-clip">
 					<video
 						src={entry.data.video.src}
@@ -101,7 +110,7 @@ const columns = shots.every((shot) => shot.height > shot.width) ? shots.length :
 			) : entry.data.gallery.length > 0 ? (
 				<div class="case-gallery" style={`--shots:${columns}`}>
 					{entry.data.gallery.map((shot) => (
-						<figure class="case-shot">
+						<figure class={isPortrait(shot) ? 'case-shot' : 'case-shot case-shot--wide'}>
 							<img
 								src={shot.src}
 								alt={shot.alt}

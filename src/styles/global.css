@@ -797,6 +797,22 @@
 		margin: 0;
 	}
 
+	.case-shot--wide {
+		grid-column: 1 / -1;
+	}
+
+	/* Two embedded videos side by side; one stays full width. */
+	.case-videos {
+		display: grid;
+		grid-template-columns: repeat(var(--shots, 1), minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-bottom: var(--space-block);
+	}
+
+	.case-videos .case-media {
+		margin-bottom: 0;
+	}
+
 	.case-credit {
 		grid-column: 1 / -1;
 		margin-top: -0.75rem;
@@ -1002,6 +1018,7 @@
 		}
 
 		.case-facts,
+		.case-videos,
 		.case-gallery {
 			grid-template-columns: 1fr;
 		}

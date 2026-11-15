@@ -141,16 +141,36 @@ export const spokenLanguages = [
 ];
 
 /**
- * Competition win. The home page gives it its own band under the hero, and
- * the PDF lists it under competitions. `case` is the slug of the matching case study.
+ * Featured result. The home page gives it the dark band under the hero, with
+ * the first screenshot of the case whose slug is `case`; that case is then
+ * left out of the Projects list so it is not shown twice.
  */
 export const award = {
-	event: 'HyperBloom October 2026',
-	result: '1st place of 738 participants',
-	track: 'UI/UX and Web Design',
-	partner: 'Franciszek Kossut',
-	when: 'Oct 2026',
-	case: 'make-a-ring',
-	live: 'https://make-a-ring.deployxa.online',
-	repo: 'https://github.com/FearedLynx/make-a-ring',
+	title: 'Two podiums at Junction 2026',
+	text:
+		'Junction is one of the biggest hackathons in Europe: 1,800+ participants ' +
+		'selected from 4,700 applicants. Our team, Elysa\'s Secret, split into four ' +
+		'projects, one challenge each, and two reached the podium: 2nd in the ' +
+		'AfterQuery challenge, and 3rd in the Arduino challenge with mine, SuoKuulo, ' +
+		'an edge AI station on the Arduino UNO Q that listens to a restored peatland ' +
+		'and scores whether it is recovering.',
+	case: 'junction-2026',
+	links: [
+		{ label: 'Watch the demo', url: 'https://youtu.be/q85BXkgT-C0' },
+		{ label: 'Repository', url: 'https://github.com/emermelada/suokuulo' },
+	],
 };
+
+/** Competition results, newest first. The PDF lists them under Competitions. */
+export const competitions = [
+	{
+		event: 'Junction 2026',
+		when: 'Nov 2026',
+		line: '3rd in the Arduino challenge with SuoKuulo. Team Elysa\'s Secret also 2nd in AfterQuery.',
+	},
+	{
+		event: 'HyperBloom October 2026',
+		when: 'Oct 2026',
+		line: '1st of 738 participants, UI/UX and Web Design. Make-a-Ring, with Franciszek Kossut.',
+	},
+];

@@ -28,7 +28,7 @@ const person = {
 	affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Southern Denmark' },
 };
 
-// The award band is Make-a-Ring's win, so the project list skips it and the
+// The award band features one case, so the project list skips it and the
 // band shows the case's first screenshot instead.
 const awardCase = (await getEntry('work', award.case))!;
 const awardShot = awardCase.data.gallery[0];
@@ -39,7 +39,7 @@ const work = (await getCollection('work', (entry) => entry.id !== award.case)).s
 
 <Base
 	title={`Javier Arévalo, ${profile.role}`}
-	description="Javier Arévalo, developer based in Vejle, Denmark, studying Computer Science at SDU. Won 1st place of 738 at HyperBloom October 2026 with Make-a-Ring. C# and Azure at Axazure, Kotlin on Android."
+	description="Javier Arévalo, developer based in Vejle, Denmark, studying Computer Science at SDU. 3rd in the Arduino challenge at Junction 2026 with SuoKuulo, 1st of 738 at HyperBloom October 2026 with Make-a-Ring. C# and Azure at Axazure."
 >
 	<script type="application/ld+json" set:html={JSON.stringify(person)} />
 
@@ -66,16 +66,13 @@ const work = (await getCollection('work', (entry) => entry.id !== award.case)).s
 		<div class="wrap section__inner">
 		<div class="award">
 			<div>
-				<h2 class="award__title" id="award-title">Winner of {award.event}</h2>
-				<p class="award__text">
-					{award.result} in the {award.track} hackathon. With {award.partner} I built
-					Make-a-Ring, a ring studio in the browser: anyone can draw a pattern, try the
-					ring on at true scale and download a print-ready STL or OBJ.
-				</p>
+				<h2 class="award__title" id="award-title">{award.title}</h2>
+				<p class="award__text">{award.text}</p>
 				<div class="award__links">
 					<a class="btn btn--accent" href={`/work/${award.case}/`}>Read the case study</a>
-					<a class="btn" href={award.live} rel="noopener">Live site</a>
-					<a class="btn" href={award.repo} rel="noopener">Repository</a>
+					{award.links.map((link) => (
+						<a class="btn" href={link.url} rel="noopener">{link.label}</a>
+					))}
 				</div>
 			</div>
 			{awardShot && (

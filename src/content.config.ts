@@ -49,8 +49,11 @@ const work = defineCollection({
 		 * sheet only has room for the strongest few.
 		 */
 		cv: z.boolean().default(true),
-		/** YouTube video ID. When set, the case media slot embeds the video. */
-		youtube: z.string().optional(),
+		/**
+		 * YouTube videos, embedded at the top of the case (two sit side by
+		 * side). `title` names the iframe for screen readers.
+		 */
+		youtube: z.array(z.object({ id: z.string(), title: z.string() })).default([]),
 		/**
 		 * Self-hosted clip from public/work/, played muted and looped like a
 		 * moving screenshot. Width/height are the intrinsic size, so the page
