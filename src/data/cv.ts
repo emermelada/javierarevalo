@@ -148,12 +148,9 @@ export const spokenLanguages = [
 export const award = {
 	title: 'Two podiums at Junction 2026',
 	text:
-		'Junction is one of the biggest hackathons in Europe: 1,800+ participants ' +
-		'selected from 4,700 applicants. Our team, Elysa\'s Secret, split into four ' +
-		'projects, one challenge each, and two reached the podium: 2nd in the ' +
-		'AfterQuery challenge, and 3rd in the Arduino challenge with mine, SuoKuulo, ' +
-		'an edge AI station on the Arduino UNO Q that listens to a restored peatland ' +
-		'and scores whether it is recovering.',
+		'3rd in the Arduino challenge with SuoKuulo, an edge AI station that listens ' +
+		'to restored peatlands. Our team also took 2nd in AfterQuery, at one of ' +
+		'Europe\'s biggest hackathons.',
 	case: 'junction-2026',
 	links: [
 		{ label: 'Watch the video', url: '/work/junction-2026/#video' },
