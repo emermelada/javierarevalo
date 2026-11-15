@@ -156,7 +156,7 @@ export const award = {
 		'and scores whether it is recovering.',
 	case: 'junction-2026',
 	links: [
-		{ label: 'Watch the demo', url: 'https://youtu.be/q85BXkgT-C0' },
+		{ label: 'Watch the video', url: '/work/junction-2026/#video' },
 		{ label: 'Repository', url: 'https://github.com/emermelada/suokuulo' },
 	],
 };

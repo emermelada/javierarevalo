@@ -50,10 +50,14 @@ const work = defineCollection({
 		 */
 		cv: z.boolean().default(true),
 		/**
-		 * YouTube videos, embedded at the top of the case (two sit side by
-		 * side). `title` names the iframe for screen readers.
+		 * Lead YouTube video. The case opens on its poster and loads the player
+		 * only on click; such a case places its pictures inside the markdown
+		 * (`<figure class="case-figure">`), so `gallery` then only feeds the
+		 * home thumbnail.
 		 */
-		youtube: z.array(z.object({ id: z.string(), title: z.string() })).default([]),
+		youtube: z
+			.object({ id: z.string(), title: z.string(), poster: z.string(), caption: z.string() })
+			.optional(),
 		/**
 		 * Self-hosted clip from public/work/, played muted and looped like a
 		 * moving screenshot. Width/height are the intrinsic size, so the page

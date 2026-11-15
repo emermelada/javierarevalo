@@ -44,12 +44,13 @@ builds and publishes to GitHub Pages (Pages source = GitHub Actions).
 - `src/pages/og-card.astro` + `scripts/make-og.sh`: the 1200x630 Open Graph
   card and the script that captures it to `public/og.jpg`. Reads `profile`
   from `src/data/cv.ts`; re-run the script after changing the role.
-- `src/pages/work/[slug].astro`: case-study template. Its media slot renders
-  the embedded YouTube videos (`youtube` list in frontmatter, two side by side)
-  followed by the `gallery` screenshots; without videos, a self-hosted clip from
-  `public/work/` (`video`, set beside the text) takes the place of the gallery.
-  A project with no imagery gets no media block rather than a stand-in drawing.
-  Phone captures sit side by side; a landscape capture takes a full row.
+- `src/pages/work/[slug].astro`: case-study template. Its media slot renders a
+  lead YouTube video (`youtube` in frontmatter) as a poster that loads the player
+  only on click; such a case places its pictures inside the markdown as
+  `<figure class="case-figure">` (add `case-figure--pair` for two side by side),
+  at the text's width. Without one: a self-hosted clip (`video`, set beside the
+  text), else the `gallery` screenshots, else nothing. Phone captures sit side
+  by side; a landscape capture takes a full row.
 - The dark band under the hero features one case (`award.case` in `cv.ts`);
   that case is left out of the Projects list. Every win goes in `competitions`.
 

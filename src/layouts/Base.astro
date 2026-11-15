@@ -136,6 +136,20 @@ const ogImage = new URL('/og.jpg', Astro.site);
 				});
 			}
 
+			// Video facades: a poster linking to YouTube. Clicking swaps in the
+			// player, so YouTube's channel chrome never shows before playback.
+			for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-youtube]')) {
+				link.addEventListener('click', (event) => {
+					event.preventDefault();
+					const frame = document.createElement('iframe');
+					frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtube}?autoplay=1&rel=0&playsinline=1`;
+					frame.title = link.getAttribute('aria-label') ?? 'Video';
+					frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+					frame.allowFullscreen = true;
+					link.replaceWith(frame);
+					frame.focus();
+				});
+			}
 		</script>
 	</body>
 </html>

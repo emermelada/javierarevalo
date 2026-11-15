@@ -30,7 +30,7 @@ const { Content } = await render(entry);
 const shots = entry.data.gallery;
 const isPortrait = (shot: (typeof shots)[number]) => shot.height > shot.width;
 const columns = Math.max(1, shots.filter(isPortrait).length);
-const videos = entry.data.youtube;
+const lead = entry.data.youtube;
 ---
 
 <Base title={`${entry.data.title} · Javier Arévalo`} description={entry.data.summary}>
@@ -65,33 +65,27 @@ const videos = entry.data.youtube;
 		</header>
 
 		<!-- An own clip is a tall phone video: it sits beside the text instead of above it. -->
-		<div class={entry.data.video && videos.length === 0 ? 'case-split' : undefined}>
+		<div class={entry.data.video && !lead ? 'case-split' : undefined}>
 		<!--
-			Media slot. Embedded videos come first, with the screenshots under them;
-			otherwise an own clip, then screenshots alone, then nothing. A project with no photograph yet renders no media block at
-			all, since an empty space is more honest than a drawing standing in
-			for hardware that isn't built.
+			Media slot. A case with a lead video opens on it and places its
+			pictures inside the text, at the text's width. Otherwise: an own clip,
+			then the screenshots, then nothing. A project with no photograph yet
+			renders no media block at all, since an empty space is more honest
+			than a drawing standing in for hardware that isn't built.
 		-->
 		{
-			videos.length > 0 && (
-				<div class="case-videos" style={`--shots:${Math.min(videos.length, 2)}`}>
-					{videos.map((v) => (
-						<div class="case-media">
-							<iframe
-								class="case-media__video"
-								src={`https://www.youtube-nocookie.com/embed/${v.id}`}
-								title={v.title}
-								loading="lazy"
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-								allowfullscreen
-							/>
-						</div>
-					))}
-				</div>
+			lead && (
+				<figure class="case-lead" id="video">
+					<a class="video-facade" href={`https://youtu.be/${lead.id}`} data-youtube={lead.id} aria-label={`Play video: ${lead.title}`}>
+						<img src={lead.poster} alt="" width="1280" height="720" decoding="async" />
+						<span class="video-facade__play" aria-hidden="true">{lead.title}</span>
+					</a>
+					<figcaption>{lead.caption}</figcaption>
+				</figure>
 			)
 		}
 		{
-			entry.data.video && videos.length === 0 ? (
+			lead ? null : entry.data.video ? (
 				<figure class="case-clip">
 					<video
 						src={entry.data.video.src}

@@ -9,39 +9,18 @@ order: 0
 status: shipped
 cv: false
 youtube:
-  - id: q85BXkgT-C0
-    title: SuoKuulo demo
-  - id: lyk4S5Ximk4
-    title: SuoKuulo hearing birds on the board
+  id: lyk4S5Ximk4
+  title: How SuoKuulo listens
+  poster: /work/suokuulo-explainer.jpg
+  caption: An animated explainer of how the station listens to the bog and scores it.
 links:
   - label: Repository
     url: https://github.com/emermelada/suokuulo
 gallery:
   - src: /work/suokuulo-dashboard.jpg
     alt: An Arduino UNO Q held in front of a laptop. Its LED matrix shows the health score, 16, which matches the SuoKuulo dashboard behind it, listing indicator species and detections per hour.
-    caption: The board's LED matrix and the local dashboard show the same soundscape health score
     width: 1500
     height: 844
-  - src: /work/suokuulo-hardware.jpg
-    alt: The SuoKuulo hardware on a table, a USB microphone and an Arduino USB-C hub connected to an Arduino UNO Q, with a Modulino buzzer wired to its Qwiic connector.
-    caption: 'The whole station: USB microphone, hub, Arduino UNO Q and Modulino buzzer'
-    width: 1500
-    height: 844
-  - src: /work/suokuulo-enclosure.jpg
-    alt: A 3D-printed orange enclosure shaped like a small birdhouse, with the microphone looking out of its round opening.
-    caption: The station in its 3D-printed enclosure
-    width: 900
-    height: 1600
-  - src: /work/junction-arduino-podium.jpg
-    alt: The Junction stage with the Arduino challenge results on screen. Third place reads SuoKuulo by Elysa's Secret.
-    caption: 'Arduino challenge: 3rd, SuoKuulo'
-    width: 900
-    height: 1600
-  - src: /work/junction-afterquery-podium.jpg
-    alt: The Junction stage with the AfterQuery challenge results on screen. Second place reads Elysa's Secret.
-    caption: 'AfterQuery challenge: 2nd, Elysa''s Secret'
-    width: 900
-    height: 1600
 ---
 
 ## Problem
@@ -64,6 +43,11 @@ it worked still means sending people out to listen, a few mornings a year.
 SuoKuulo ("suo" is bog, "kuulo" is hearing) is a listening station that is
 left alone on the bog. No audio leaves the device.
 
+<figure class="case-figure">
+  <img src="/work/suokuulo-hardware.jpg" alt="The SuoKuulo hardware on a table: a USB microphone and an Arduino USB-C hub connected to an Arduino UNO Q, with a Modulino buzzer wired to its Qwiic connector." width="1500" height="844" loading="lazy" decoding="async" />
+  <figcaption>The whole station: USB microphone, hub, Arduino UNO Q and Modulino buzzer.</figcaption>
+</figure>
+
 - **Bird recognition on the board.** A USB microphone records continuously.
   A 3-second window, high-passed at 1 kHz, goes to BirdNET v2.4 every two
   seconds on the board's Linux side, in about 465 ms. Twelve bog indicator
@@ -76,6 +60,12 @@ left alone on the bog. No audio leaves the device.
   expectation starts from a configured baseline and is learned from the
   device's own log after three days, so the same station can compare a bog
   before and after rewetting.
+
+<figure class="case-figure">
+  <img src="/work/suokuulo-dashboard.jpg" alt="An Arduino UNO Q held in front of a laptop. Its LED matrix shows the health score, 16, which matches the SuoKuulo dashboard behind it, listing indicator species and detections per hour." width="1500" height="844" loading="lazy" decoding="async" />
+  <figcaption>The LED matrix and the dashboard served by the board show the same health score.</figcaption>
+</figure>
+
 - **Both processors used for what they are good at.** Linux runs the model.
   The STM32 microcontroller packs an hourly summary into a 16-byte LoRa
   payload and watches the Linux side: the office can tell a dead device from
@@ -87,10 +77,24 @@ left alone on the bog. No audio leaves the device.
 - **Seen on site.** The LED matrix shows the health number, and anyone on the
   same network can open the dashboard on the board.
 
+<figure class="case-figure">
+  <a class="video-facade" href="https://youtu.be/q85BXkgT-C0" data-youtube="q85BXkgT-C0" aria-label="Play video: SuoKuulo demo">
+    <img src="/work/suokuulo-demo-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    <span class="video-facade__play" aria-hidden="true">Watch the demo</span>
+  </a>
+  <figcaption>The demo at Junction, with the station in its 3D-printed birdhouse enclosure.</figcaption>
+</figure>
+
 ## Result
 
 SuoKuulo took **3rd place in the Arduino challenge**, and the team took
 **2nd place in the AfterQuery challenge** with another of its four projects.
+
+<figure class="case-figure case-figure--pair">
+  <img src="/work/junction-arduino-podium.jpg" alt="The Junction stage with the Arduino challenge results on screen. Third place reads SuoKuulo by Elysa's Secret." width="900" height="1600" loading="lazy" decoding="async" />
+  <img src="/work/junction-afterquery-podium.jpg" alt="The Junction stage with the AfterQuery challenge results on screen. Second place reads Elysa's Secret." width="900" height="1600" loading="lazy" decoding="async" />
+  <figcaption>Results on the Junction stage: 3rd in Arduino with SuoKuulo, 2nd in AfterQuery.</figcaption>
+</figure>
 
 Before the demo I measured the detector instead of trusting it, on 81
 recordings of the eight breeding species and on background noise:

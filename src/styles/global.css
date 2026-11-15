@@ -801,16 +801,111 @@
 		grid-column: 1 / -1;
 	}
 
-	/* Two embedded videos side by side; one stays full width. */
-	.case-videos {
-		display: grid;
-		grid-template-columns: repeat(var(--shots, 1), minmax(0, 1fr));
-		gap: 1.5rem;
-		margin-bottom: var(--space-block);
+	/* Lead video and in-text figures share the text column, so pictures and
+	   prose line up on one edge instead of the media running wider. */
+	.case-lead,
+	.case-figure {
+		max-width: var(--measure);
+		margin: 0 0 var(--space-block);
 	}
 
-	.case-videos .case-media {
-		margin-bottom: 0;
+	.case-figure {
+		margin-block: 2rem;
+	}
+
+	.case-figure img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--panel);
+	}
+
+	/* Two pictures side by side, cropped to one shape so the pair aligns. */
+	.case-figure--pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75rem;
+	}
+
+	.case-figure--pair img {
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: center 35%;
+	}
+
+	.case-figure--pair figcaption {
+		grid-column: 1 / -1;
+		margin-top: 0;
+	}
+
+	/* Poster that becomes the YouTube player on click (script in Base). */
+	.video-facade,
+	.case-lead iframe,
+	.case-figure iframe {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		overflow: hidden;
+		background: var(--deep);
+	}
+
+	.video-facade img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border: 0;
+		border-radius: 0;
+		transition: transform 0.3s ease;
+	}
+
+	.video-facade__play {
+		position: absolute;
+		left: 1rem;
+		bottom: 1rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.55rem 1rem 0.55rem 0.8rem;
+		border-radius: 999px;
+		background: var(--deep);
+		color: var(--on-deep);
+		font-family: var(--font-sans);
+		font-size: 0.95rem;
+		font-weight: 500;
+		transition: background 0.2s ease;
+	}
+
+	.video-facade__play::before {
+		content: '';
+		width: 0;
+		height: 0;
+		border-style: solid;
+		border-width: 0.4em 0 0.4em 0.65em;
+		border-color: transparent transparent transparent currentColor;
+	}
+
+	.video-facade:hover img {
+		transform: scale(1.02);
+	}
+
+	.video-facade:hover .video-facade__play,
+	.video-facade:focus-visible .video-facade__play {
+		background: var(--accent);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.video-facade img {
+			transition: none;
+		}
+
+		.video-facade:hover img {
+			transform: none;
+		}
 	}
 
 	.case-credit {
@@ -1018,7 +1113,6 @@
 		}
 
 		.case-facts,
-		.case-videos,
 		.case-gallery {
 			grid-template-columns: 1fr;
 		}
