@@ -34,7 +34,7 @@ export interface Cert {
 
 export const profile = {
 	name: 'Javier Arévalo',
-	role: 'Software Developer · Heading into Cloud',
+	role: 'Software Developer · CS Student at SDU',
 	location: 'Vejle, Denmark',
 	email: 'javier.arevalo.11111@gmail.com',
 	/** Danish number. `phoneHref` is the tel: form, without spaces. */
@@ -62,10 +62,10 @@ export const pitch = [
 /** About paragraph (home) and profile summary (PDF). */
 export const about =
 	'I have done two internships: Android development in Kotlin at Skiller Academy, ' +
-	'then cloud consultancy at Axazure, writing C# for Dynamics 365 and automating ' +
-	'Azure workloads. The second one is the one that stuck. I would rather work on ' +
-	'what a product runs on than on the product itself, which is also how Linux ' +
-	'ended up as my daily driver. In September 2026 I moved to Denmark, where I am ' +
+	'then C# and Azure at Axazure, writing plugins for Dynamics 365 and automating ' +
+	'client workloads. Outside work I build in Python, mostly at hackathons and on ' +
+	'hardware; one of those builds took 3rd at Junction 2026. In September 2026 I ' +
+	'moved to Denmark, where I am ' +
 	'now studying Computer Science at SDU, and I am looking for work alongside the ' +
 	'degree, part-time or as an intern.';
 
@@ -118,8 +118,8 @@ export const certs: Cert[] = [
 		issuer: 'Microsoft · 2026',
 		url: 'https://learn.microsoft.com/api/credentials/share/es-es/JavierArvaloHernndez-6412/EE44B11A8EEC4AF4?sharingId=2CD221F199B6E73C',
 	},
-	{ name: 'Python Essentials 1', issuer: 'Cisco' },
-	{ name: 'Python for Data Science & AI', issuer: 'IBM · Coursera' },
+	{ name: 'Python Essentials 1', issuer: 'Cisco · 2025' },
+	{ name: 'Python for Data Science & AI', issuer: 'IBM · Coursera · 2025' },
 ];
 
 export const skills = [
@@ -127,8 +127,9 @@ export const skills = [
 		title: 'Cloud & Microsoft',
 		items: 'Microsoft Azure, Dynamics 365, Customer Insights, GitHub Actions, Cloudflare',
 	},
-	{ title: 'Programming', items: 'Kotlin, Java, SQL / MySQL, Python, Swift, C#' },
-	{ title: 'Mobile & Embedded', items: 'Android SDK, iOS / Swift, ESP32' },
+	{ title: 'Programming', items: 'Python, Kotlin, Java, SQL / MySQL, Swift, C#' },
+	{ title: 'Mobile & Embedded', items: 'Android SDK, iOS / Swift, Arduino, ESP32, Raspberry Pi' },
+	{ title: 'AI & ML', items: 'PyTorch, YOLO11, TensorFlow Lite' },
 	/* Personal, not professional: its own group so it never reads as a claim of
 	   work experience with Linux. */
 	{ title: 'Linux', items: 'CachyOS daily; Debian, Mint, Arch, Raspberry Pi OS' },
@@ -161,12 +162,12 @@ export const award = {
 /** Competition results, newest first. The PDF lists them under Competitions. */
 export const competitions = [
 	{
-		event: 'Junction 2026',
+		event: 'Junction',
 		when: 'Nov 2026',
 		line: '3rd in the Arduino challenge with SuoKuulo. Team Elysa\'s Secret also 2nd in AfterQuery.',
 	},
 	{
-		event: 'HyperBloom October 2026',
+		event: 'HyperBloom',
 		when: 'Oct 2026',
 		line: '1st of 738 participants, UI/UX and Web Design. Make-a-Ring, with Franciszek Kossut.',
 	},
